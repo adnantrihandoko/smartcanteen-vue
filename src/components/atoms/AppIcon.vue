@@ -1,7 +1,7 @@
 <script setup>
 import {
   Activity, AlertCircle, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Banknote,
-  BarChart3, Bell, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
+  BarChart3, Bell, BellOff, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
   CircleHelp, ClipboardList, Clock3, Coffee, CreditCard, FileText, Filter, Flame,
   History, House, Info, LayoutDashboard, Menu, Minus, MoreHorizontal, Package, Monitor, Globe,
   Plus, QrCode, ReceiptText, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal,
@@ -22,7 +22,7 @@ const iconMap = {  Eye,
   ShieldCheck,
   XCircle,
   Activity, AlertCircle, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Banknote,
-  BarChart3, Bell, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
+  BarChart3, Bell, BellOff, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
   CircleHelp, ClipboardList, Clock3, Coffee, CreditCard, FileText, Filter, Flame,
   History, House, Info, LayoutDashboard, Menu, Minus, MoreHorizontal, Package, Monitor, Globe,
   Plus, QrCode, ReceiptText, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal,

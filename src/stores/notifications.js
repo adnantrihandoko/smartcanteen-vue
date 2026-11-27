@@ -40,6 +40,11 @@ export const useNotificationsStore = defineStore('notifications', () => {
     unread.value = 0
   }
 
+  function clear() {
+    items.value = []
+    unread.value = 0
+  }
+
   function notify(payload) {
     if (!payload?.key || seen[payload.key]) return
 
@@ -47,7 +52,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
     seen[payload.key] = Date.now()
     writeStorage(SEEN_KEY, seen)
 
-    items.value = [payload, ...items.value].slice(0, 10)
+    items.value = [{ ...payload, at: Date.now() }, ...items.value].slice(0, 20)
     unread.value += 1
 
     if (!canNotify.value || !supported()) return
@@ -69,6 +74,6 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
   return {
     permission, enabled, unread, items, canNotify,
-    optIn, toggle, acknowledge, notify,
+    optIn, toggle, acknowledge, clear, notify,
   }
 })
