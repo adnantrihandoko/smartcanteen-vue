@@ -7,6 +7,8 @@ import AppIcon from '../components/atoms/AppIcon.vue'
 import CartToast from '../components/organisms/CartToast.vue'
 import CartDrawer from '../components/organisms/CartDrawer.vue'
 import CartConflictModal from '../components/organisms/CartConflictModal.vue'
+import NotificationOptIn from '../components/molecules/NotificationOptIn.vue'
+import NotificationToast from '../components/organisms/NotificationToast.vue'
 
 const cart = useCartStore()
 const guest = useGuestStore()
@@ -27,6 +29,7 @@ onMounted(() => {
         </RouterLink>
 
         <div class="flex items-center gap-[var(--space-3)]">
+          <NotificationOptIn />
           <span class="hidden rounded-[var(--radius-pill)] border border-white/20 px-[var(--space-3)] py-1 text-[length:var(--text-xs)] font-extrabold tracking-widest sm:inline">KIOSK</span>
           <button
             type="button"
@@ -46,6 +49,7 @@ onMounted(() => {
     <CartToast />
     <CartDrawer v-if="cart.isOpen" kiosk />
     <CartConflictModal kiosk />
+    <NotificationToast />
   </div>
 </template>
 

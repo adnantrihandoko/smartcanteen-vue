@@ -6,6 +6,8 @@ import { useCartStore } from '../../stores/cart'
 import { initials } from '../../utils/format'
 import AppIcon from '../atoms/AppIcon.vue'
 import BrandLogo from '../molecules/BrandLogo.vue'
+import NotificationOptIn from '../molecules/NotificationOptIn.vue'
+import NotificationToast from './NotificationToast.vue'
 
 import { onMounted, onUnmounted } from 'vue'
 const accountEl = ref(null)
@@ -61,6 +63,8 @@ watch(() => route.fullPath, () => { accountOpen.value = false })
       </div>
 
       <div class="topbar__actions">
+
+        <NotificationOptIn />
 
         <!-- Cart (hanya pembeli) -->
         <button
@@ -118,5 +122,6 @@ watch(() => route.fullPath, () => { accountOpen.value = false })
 
       </div>
     </div>
+    <NotificationToast />
   </header>
 </template>

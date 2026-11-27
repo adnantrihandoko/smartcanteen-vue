@@ -80,6 +80,14 @@ Pinia membagi state ke store sesuai domain:
 - `orders`: validasi checkout, pembuatan kode pesanan, dan riwayat pesanan.
 - `guest`: sesi pemesan tamu (meja/kiosk), token pesanan, dan status kunci lacak.
 
+## Notifikasi
+
+Notifikasi memakai Web Notification API. Aktifkan lewat tombol lonceng di header; izin diminta saat tombol diklik. Pengaturan aktif/nonaktif dan daftar event yang sudah dikirim disimpan di localStorage agar tidak dobel.
+
+Notifikasi tersedia untuk event: pesanan baru (penjual/kasir), pembayaran menunggu verifikasi dan lunas, pesanan disiapkan/siap diambil/selesai, pembayaran ditolak, pembatalan, serta stok menipis. Klik notifikasi akan membuka halaman terkait. Jika izin ditolak atau browser tidak mendukung, tetap muncul notifikasi dalam aplikasi.
+
+Karena tidak ada backend push, notifikasi hanya muncul saat halaman masih terbuka. Untuk notifikasi saat tab tertutup diperlukan Service Worker + Web Push/VAPID dan server pengirim.
+
 ## Deploy ke Netlify
 
 Konfigurasi sudah ada di `netlify.toml`:

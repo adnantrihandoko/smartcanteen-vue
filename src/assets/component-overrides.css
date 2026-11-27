@@ -31,6 +31,13 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 639px) {
   .toolbar .field { flex: 0 0 auto; }
 }
+.notification-btn{position:relative}
+.notification-btn__count{position:absolute;top:2px;right:0;display:grid;place-items:center;min-width:16px;height:16px;padding:0 3px;border-radius:var(--radius-pill);background:var(--warning-bg);color:var(--warning-fg);font-size:.625rem;font-weight:800}
+.notification-toast{position:fixed;z-index:40;right:var(--gutter-right);top:calc(var(--topbar-height) + var(--space-3));display:flex;align-items:center;gap:var(--space-3);width:min(360px,calc(100vw - 32px));padding:var(--space-3);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--white);color:var(--ink);box-shadow:0 12px 30px -10px #091c1466;cursor:pointer}
+.notification-toast__icon{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border-radius:var(--radius-md);background:var(--green-100);color:var(--green-800)}
+.notification-toast__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.notification-toast__text strong{font-size:var(--text-sm)}
+.notification-toast__text span{font-size:var(--text-xs);color:var(--ink-soft);line-height:1.35}
 .bottomnav {
   position: fixed;
   left: 0;

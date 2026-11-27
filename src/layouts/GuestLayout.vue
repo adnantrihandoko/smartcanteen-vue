@@ -8,6 +8,8 @@ import AppIcon from '../components/atoms/AppIcon.vue'
 import CartToast from '../components/organisms/CartToast.vue'
 import CartDrawer from '../components/organisms/CartDrawer.vue'
 import CartConflictModal from '../components/organisms/CartConflictModal.vue'
+import NotificationOptIn from '../components/molecules/NotificationOptIn.vue'
+import NotificationToast from '../components/organisms/NotificationToast.vue'
 
 const props = defineProps({ guest: { type: Boolean, default: true } })
 
@@ -63,6 +65,7 @@ const isMenu = computed(() => ['guest-menu', 'guest-tenants', 'guest-checkout'].
         </component>
 
         <div class="guest-shell__actions">
+          <NotificationOptIn />
           <span v-if="tableCode" class="badge badge--success">Meja {{ tableCode }}</span>
           <RouterLink v-if="!guest.locked" :to="trackPath" class="btn btn--ghost btn--sm">
             <AppIcon name="ClipboardList" :size="16" /> Lacak
@@ -103,6 +106,7 @@ const isMenu = computed(() => ['guest-menu', 'guest-tenants', 'guest-checkout'].
       <CartDrawer v-if="cart.isOpen" :guest="props.guest" />
       <CartConflictModal :guest="props.guest" />
     </template>
+    <NotificationToast />
   </div>
 </template>
 
