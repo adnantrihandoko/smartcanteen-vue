@@ -3,6 +3,7 @@ import { computed, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useCartStore } from '../stores/cart'
 import { useGuestStore } from '../stores/guest'
+import { useOrdersStore } from '../stores/orders'
 import AppIcon from '../components/atoms/AppIcon.vue'
 import CartToast from '../components/organisms/CartToast.vue'
 import CartDrawer from '../components/organisms/CartDrawer.vue'
@@ -13,13 +14,24 @@ const props = defineProps({ guest: { type: Boolean, default: true } })
 const route = useRoute()
 const cart = useCartStore()
 const guest = useGuestStore()
+const ordersStore = useOrdersStore()
 
 const tableCode = computed(() => {
   if (String(route.path).startsWith('/lacak')) return String(guest.tableCode ?? '').toUpperCase()
   return String(route.params.code ?? guest.tableCode ?? '').toUpperCase()
 })
-const menuPath = computed(() => tableCode.value ? `/meja/${tableCode.value}` : '/meja/A1')
-const trackPath = computed(() => tableCode.value ? `/lacak?meja=${tableCode.value}` : '/lacak')
+const trackedOrder = computed(() => {
+  if (!String(route.path).startsWith('/lacak')) return null
+  return ordersStore.findGuestOrder(route.params.code ?? '', String(route.query.t ?? ''))
+})
+
+const menuPath = computed(() => {
+  if (trackedOrder.value?.isKiosk || guest.mode === 'kiosk') return '/kiosk/menu'
+  return tableCode.value ? `/meja/${tableCode.value}` : '/meja/A1'
+})
+const trackPath = computed(() => guest.lastOrderCode
+  ? `/lacak/${guest.lastOrderCode}?t=${guest.guestToken}`
+  : tableCode.value ? `/lacak?meja=${tableCode.value}` : '/lacak')
 
 watch(
   () => route.params.code,

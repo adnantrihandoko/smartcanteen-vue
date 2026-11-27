@@ -28,8 +28,12 @@ const order = computed(() => {
   return ordersStore.findGuestOrder(codeInput.value, secret)
 })
 
-const menuPath = computed(() => `/meja/${order.value?.tableCode ?? guest.tableCode ?? 'A1'}`)
+const menuPath = computed(() => {
+  if (order.value?.isKiosk || guest.mode === 'kiosk') return '/kiosk/menu'
+  return `/meja/${order.value?.tableCode ?? guest.tableCode ?? 'A1'}`
+})
 const guestToken = computed(() => order.value?.guestToken || tokenInput.value)
+const copied = ref(false)
 
 watch(
   () => [route.params.code, route.query.t],
@@ -43,6 +47,25 @@ watch(
 function search() {
   searched.value = true
   error.value = order.value ? '' : 'Pesanan tidak ditemukan. Periksa kode pesanan dan token/WhatsApp Anda.'
+}
+
+async function copyTrackLink() {
+  if (!order.value) return
+  const url = `${window.location.origin}${window.location.pathname}#/lacak/${order.value.code}?t=${guestToken.value}`
+  try {
+    await navigator.clipboard.writeText(url)
+  } catch {
+    const el = document.createElement('textarea')
+    el.value = url
+    el.style.position = 'fixed'
+    el.style.opacity = '0'
+    document.body.appendChild(el)
+    el.select()
+    document.execCommand('copy')
+    el.remove()
+  }
+  copied.value = true
+  window.setTimeout(() => { copied.value = false }, 2000)
 }
 
 watch(
@@ -102,7 +125,10 @@ onBeforeUnmount(() => { guest.locked = false })
 
       <div v-if="!guest.locked" class="flex flex-wrap gap-2">
         <RouterLink :to="menuPath" class="btn btn--secondary btn--sm">Kembali ke menu</RouterLink>
-        <RouterLink :to="`/lacak/${order.code}?t=${guestToken}`" class="btn btn--ghost btn--sm">Salin tautan lacak</RouterLink>
+        <button type="button" class="btn btn--ghost btn--sm" @click="copyTrackLink">
+          <AppIcon :name="copied ? 'Check' : 'ClipboardList'" :size="16" />
+          {{ copied ? 'Tautan tersalin' : 'Salin tautan lacak' }}
+        </button>
       </div>
     </template>
 
