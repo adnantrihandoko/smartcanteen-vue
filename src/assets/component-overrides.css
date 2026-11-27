@@ -1,0 +1,61 @@
+/* Vue component details that complement the preserved prototype styles. */
+
+/* Mobile layout guards: cegah scroll horizontal halaman tanpa memecah sticky. */
+html,
+body,
+#app {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+html { scrollbar-gutter: stable; }
+#app { min-width: 0; }
+.shell { width: 100%; max-width: 100%; min-height: 100vh; min-height: 100dvh; }
+.shell__column { min-width: 0; min-height: 100vh; min-height: 100dvh; }
+.content { min-width: 0; max-width: 100%; }
+.topbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
+}
+.topbar--guest {
+  background: var(--green-900);
+  color: var(--on-green);
+  border-bottom-color: transparent;
+}
+.topbar--guest .btn--ghost,
+.topbar--guest .brand__name {
+  color: var(--on-green);
+}
+@media (max-width: 639px) {
+  .toolbar .field { flex: 0 0 auto; }
+}
+.bottomnav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 100vw;
+  z-index: 30;
+  box-sizing: border-box;
+}
+
+.food-art{display:grid;place-items:center;width:100%;height:100%;min-height:72px;border-radius:inherit;overflow:hidden}
+.food-art>span{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1;filter:drop-shadow(0 8px 7px rgb(60 45 20 / .14))}
+.product__media>.food-art{position:absolute;inset:0}
+.product__media>.food-art>span{font-size:clamp(3rem,6vw,5rem)}
+.thumb .food-art{min-height:0}
+.thumb .food-art>span{font-size:1.6rem}
+.hero__art .food-art{width:100%;height:100%;border-radius:50%}
+.hero__art .food-art>span{font-size:clamp(3rem,6vw,5rem)}
+.add-to-cart{display:flex;align-items:center;gap:var(--space-2)}
+.help-topic{display:flex;align-items:center;gap:var(--space-3);width:100%;border:0;background:transparent;text-align:left}
+.help-topic .shortcut__text{flex:1}
+.help-topic__body{padding:var(--space-3) var(--space-2) 0 60px;color:var(--ink-soft);font-size:var(--text-sm)}
+.shortcut--stack{display:block}
+.product[data-unavailable=true] .product__media>.food-art{filter:grayscale(1);opacity:.65}
+.btn--danger{background:var(--danger-fg);color:var(--white)}
+.btn--danger:hover{background:#7e2217}
+.qr-preview{display:flex;align-items:center;justify-content:center;max-width:100%;padding:8px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md)}
