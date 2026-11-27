@@ -11,7 +11,10 @@ import CartConflictModal from '../components/organisms/CartConflictModal.vue'
 const cart = useCartStore()
 const guest = useGuestStore()
 
-onMounted(() => guest.startKiosk())
+onMounted(() => {
+  cart.clearTable()
+  guest.startKiosk()
+})
 </script>
 
 <template>

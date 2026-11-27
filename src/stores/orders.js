@@ -232,7 +232,7 @@ export const useOrdersStore = defineStore('orders', () => {
       tenantId: tenant.id ?? '',
       tenantName: tenant.name ?? 'Kantin',
       tenantEmail,
-      tableCode: cart.tableCode || guest.tableCode || null,
+      tableCode: isKiosk ? null : cart.tableCode || guest.tableCode || null,
       items,
       total: cart.total,
       note: String(form.note ?? '').trim(),
