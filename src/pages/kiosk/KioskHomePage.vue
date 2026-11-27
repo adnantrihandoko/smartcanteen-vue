@@ -29,8 +29,8 @@ const guest = useGuestStore()
       </div>
       <div class="card flex flex-col items-center gap-[var(--space-2)] p-[var(--space-5)] text-center">
         <AppIcon name="Banknote" :size="28" class="text-[var(--green-700)]" />
-        <strong>Bayar di kasir</strong>
-        <span class="text-[length:var(--text-sm)] text-[var(--ink-soft)]">Tunjukkan nomor antrean ke petugas.</span>
+        <strong>Bayar QRIS / tunai</strong>
+        <span class="text-[length:var(--text-sm)] text-[var(--ink-soft)]">Pilih metode saat checkout.</span>
       </div>
       <div class="card flex flex-col items-center gap-[var(--space-2)] p-[var(--space-5)] text-center">
         <AppIcon name="PackageCheck" :size="28" class="text-[var(--green-700)]" />

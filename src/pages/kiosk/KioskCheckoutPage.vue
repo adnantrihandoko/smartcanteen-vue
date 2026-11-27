@@ -17,6 +17,7 @@ const router = useRouter()
 
 const showReview = ref(false)
 const form = computed(() => ordersStore.form)
+const paymentLabel = computed(() => form.value.paymentMethod === 'qris' ? 'QRIS' : 'Tunai di kasir')
 
 watch(
   () => ordersStore.form,
@@ -76,13 +77,21 @@ function placeOrder() {
           <fieldset class="payment">
             <legend class="sr-only">Pilih metode pembayaran</legend>
             <label class="payment__option">
+              <input type="radio" name="payment" value="qris" :checked="form.paymentMethod === 'qris'" @change="ordersStore.setField('paymentMethod', 'qris')" />
+              <AppIcon name="QrCode" :size="22" /><span><strong>QRIS</strong><span>Bayar dengan aplikasi pembayaran</span></span>
+            </label>
+            <label class="payment__option">
               <input type="radio" name="payment" value="tunai" :checked="form.paymentMethod === 'tunai'" @change="ordersStore.setField('paymentMethod', 'tunai')" />
               <AppIcon name="Banknote" :size="22" /><span><strong>Tunai di kasir</strong><span>Bayar setelah pesanan dibuat</span></span>
             </label>
           </fieldset>
         </CardSection>
 
-        <p class="notice"><AppIcon name="Info" :size="18" /><span>Tunjukkan nomor antrean ke petugas kasir setelah pembayaran dibuat.</span></p>
+        <p class="notice">
+          <AppIcon name="Info" :size="18" />
+          <span v-if="form.paymentMethod === 'qris'">Setelah membayar, konfirmasi di halaman pesanan agar kasir dapat memverifikasi pembayaran.</span>
+          <span v-else>Tunjukkan nomor antrean ke petugas kasir setelah pembayaran dibuat.</span>
+        </p>
         <BaseButton type="submit" block :disabled="!cart.canCheckout">Tinjau pesanan</BaseButton>
       </form>
     </template>
@@ -100,7 +109,7 @@ function placeOrder() {
           <dl class="details">
             <div><dt>Nama</dt><dd>{{ form.buyerName }}</dd></div>
             <div><dt>WhatsApp</dt><dd>{{ form.whatsapp }}</dd></div>
-            <div><dt>Pembayaran</dt><dd>Tunai di kasir</dd></div>
+            <div><dt>Pembayaran</dt><dd>{{ paymentLabel }}</dd></div>
           </dl>
           <dl class="totals mt-[var(--space-3)]"><div class="totals__grand"><dt>Total</dt><dd class="price">{{ formatRupiah(cart.total) }}</dd></div></dl>
           <BaseButton block @click="placeOrder">Buat pesanan</BaseButton>

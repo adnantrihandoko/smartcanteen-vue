@@ -1,12 +1,15 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useCartStore } from '../../stores/cart'
 import { useGuestStore } from '../../stores/guest'
 import { useOrdersStore, ORDER_STATUS_META, PAYMENT_STATUS_META } from '../../stores/orders'
 import { formatRupiah } from '../../utils/format'
 import AppIcon from '../../components/atoms/AppIcon.vue'
+import CardSection from '../../components/atoms/CardSection.vue'
 import StatusBadge from '../../components/atoms/StatusBadge.vue'
+import BaseButton from '../../components/atoms/BaseButton.vue'
+import QrCodePreview from '../../components/molecules/QrCodePreview.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -19,6 +22,21 @@ const order = computed(() => {
   const token = String(route.query.t ?? '')
   return code ? ordersStore.findGuestOrder(code, token) : null
 })
+
+const busy = ref(false)
+const feedback = ref('')
+
+const qrisValue = computed(() => `SMARTCANTEEN|${order.value?.code ?? ''}|${order.value?.total ?? 0}`)
+
+function confirmQris() {
+  if (!order.value || busy.value) return
+  busy.value = true
+  const ok = ordersStore.buyerConfirmPayment(order.value.id)
+  feedback.value = ok
+    ? 'Pembayaran diterima. Menunggu verifikasi kasir.'
+    : 'Pembayaran tidak dapat dikonfirmasi.'
+  busy.value = false
+}
 
 function orderAgain() {
   cart.clear()
@@ -48,6 +66,28 @@ function orderAgain() {
           Pembayaran: {{ PAYMENT_STATUS_META[order.paymentStatus]?.label ?? order.paymentStatus }}
         </StatusBadge>
       </div>
+
+      <CardSection v-if="order.paymentMethod === 'qris' && order.paymentStatus === 'pending'" title="Pembayaran QRIS">
+        <div class="flex flex-col items-center gap-[var(--space-3)] text-center">
+          <QrCodePreview :value="qrisValue" :size="176" />
+          <p class="text-[length:var(--text-sm)] text-[var(--ink-soft)]">
+            Scan QR untuk membayar <strong class="text-[var(--ink)]">{{ formatRupiah(order.total) }}</strong>.
+          </p>
+          <p v-if="feedback" class="notice"><AppIcon name="Info" :size="18" /><span>{{ feedback }}</span></p>
+          <BaseButton :disabled="busy" @click="confirmQris">
+            <AppIcon name="Check" :size="16" /> Saya Sudah Bayar
+          </BaseButton>
+        </div>
+      </CardSection>
+
+      <p v-else-if="order.paymentMethod === 'qris' && order.paymentStatus === 'awaiting_verification'" class="notice">
+        <AppIcon name="Clock3" :size="18" />
+        <span>Pembayaran sedang diverifikasi kasir.</span>
+      </p>
+      <p v-else-if="order.paymentMethod === 'tunai'" class="notice">
+        <AppIcon name="Banknote" :size="18" />
+        <span>Bayar tunai ke petugas kasir dengan menunjukkan nomor antrean di atas.</span>
+      </p>
 
       <div class="card p-[var(--space-5)]">
         <p class="text-[length:var(--text-sm)] text-[var(--ink-soft)]">Total pembayaran</p>
